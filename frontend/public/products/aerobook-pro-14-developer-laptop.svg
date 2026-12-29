@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480" role="img" aria-label="AeroBook Pro 14 Developer Laptop">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="480" fill="url(#bgGrad)"/>
+  <circle cx="300" cy="240" r="190" fill="url(#halo)"/>
+  <circle cx="515" cy="72" r="90" fill="#38bdf8" opacity="0.08"/>
+  <circle cx="70" cy="400" r="110" fill="#334155" opacity="0.06"/>
+  <ellipse cx="300" cy="382" rx="135" ry="14" fill="#0f172a" opacity="0.10"/>
+  <g filter="url(#softShadow)">
+    
+        <rect x="172" y="160" width="256" height="162" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="5"/>
+        <rect x="186" y="174" width="228" height="134" rx="6" fill="url(#screenGrad)"/>
+        <rect x="204" y="196" width="90" height="10" rx="5" fill="#ffffff" opacity="0.7"/>
+        <rect x="204" y="218" width="140" height="7" rx="3.5" fill="#334155" opacity="0.8"/>
+        <rect x="204" y="234" width="112" height="7" rx="3.5" fill="#ffffff" opacity="0.35"/>
+        <rect x="204" y="250" width="156" height="7" rx="3.5" fill="#ffffff" opacity="0.25"/>
+        <path d="M138 324 H462 L442 346 H158 Z" fill="#38bdf8" opacity="0.92"/>
+        <rect x="268" y="324" width="64" height="6" rx="3" fill="#0f172a" opacity="0.35"/>
+      
+  </g>
+  <rect x="28" y="28" width="118" height="30" rx="15" fill="#0f172a" opacity="0.88"/>
+  <text x="87" y="48" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.06em">TRENDING</text>
+  <text x="300" y="426" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle" letter-spacing="0.12em">AEROTECH</text>
+  <text x="300" y="452" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a" text-anchor="middle">AeroBook Pro 14 Developer Laptop</text>
+</svg>

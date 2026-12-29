@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+.DS_Store
+backend/uploads/products/*
+!backend/uploads/products/.gitkeep
+tmp/
+.mongodb-data/

@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "ShopBot AI — Intelligent E-commerce Platform API",
+    "description": "Complete API collection covering Auth, Catalog, Cart, Inventory Reservations, Idempotent Orders, Gemini AI Assistant, Real-time Support, and Admin Operations.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "productId", "value": "" },
+    { "key": "draftOrderId", "value": "" },
+    { "key": "conversationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Shopper\",\n  \"email\": \"demo.new@shopbot.ai\",\n  \"password\": \"Password@123\",\n  \"phone\": \"+91 98765 00000\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login (Customer / Agent / Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@shopbot.ai\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products & Catalog",
+      "item": [
+        {
+          "name": "List & Search Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products?q=wireless&maxPrice=3000&inStock=true&sort=bestselling"
+          }
+        },
+        {
+          "name": "Storefront Highlights",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/highlights"
+          }
+        },
+        {
+          "name": "Compare Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/compare?ids=nova-x-pro-5g-smartphone,pixeledge-ultra-5g"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cart & Checkout",
+      "item": [
+        {
+          "name": "Get Cart",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/cart"
+          }
+        },
+        {
+          "name": "Add Item to Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 1\n}" },
+            "url": "{{baseUrl}}/cart/items"
+          }
+        },
+        {
+          "name": "Apply Coupon WELCOME10",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"code\": \"WELCOME10\"\n}" },
+            "url": "{{baseUrl}}/cart/coupon"
+          }
+        },
+        {
+          "name": "Create Draft Order (Reserves Inventory)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerInfo\": { \"name\": \"Aarav Sharma\", \"email\": \"customer@shopbot.ai\", \"phone\": \"+91 9876543210\" },\n  \"shippingAddress\": { \"fullName\": \"Aarav Sharma\", \"phone\": \"+91 9876543210\", \"line1\": \"42 Indiranagar\", \"city\": \"Bengaluru\", \"state\": \"Karnataka\", \"postalCode\": \"560038\", \"country\": \"India\" },\n  \"paymentMethod\": \"mock_card\"\n}"
+            },
+            "url": "{{baseUrl}}/orders/drafts"
+          }
+        },
+        {
+          "name": "Confirm Order (Idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"draftOrderId\": \"{{draftOrderId}}\",\n  \"idempotencyKey\": \"postman-idem-key-0001\",\n  \"paymentMethod\": \"mock_card\"\n}"
+            },
+            "url": "{{baseUrl}}/orders/confirm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Assistant & Support",
+      "item": [
+        {
+          "name": "Get AI Provider Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/chat/status" }
+        },
+        {
+          "name": "Send Message to ShopBot AI",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Find wireless headphones under ₹3,000\"\n}"
+            },
+            "url": "{{baseUrl}}/chat/message"
+          }
+        },
+        {
+          "name": "Request Human Support Handoff",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"{{conversationId}}\",\n  \"reason\": \"Need assistance with my order\"\n}"
+            },
+            "url": "{{baseUrl}}/support/handoff"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Operations",
+      "item": [
+        {
+          "name": "Dashboard Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/dashboard?days=30"
+          }
+        },
+        {
+          "name": "Sweep Expired Reservations",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/reservations/sweep"
+          }
+        }
+      ]
+    }
+  ]
+}

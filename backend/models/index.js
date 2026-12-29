@@ -1,0 +1,15 @@
+module.exports = {
+  User: require('./User'),
+  Category: require('./Category'),
+  Product: require('./Product'),
+  Cart: require('./Cart'),
+  DraftOrder: require('./DraftOrder'),
+  InventoryReservation: require('./InventoryReservation'),
+  Order: require('./Order'),
+  Review: require('./Review'),
+  Conversation: require('./Conversation'),
+  Message: require('./Message'),
+  SupportTicket: require('./SupportTicket'),
+  Coupon: require('./Coupon'),
+  AuditLog: require('./AuditLog'),
+};

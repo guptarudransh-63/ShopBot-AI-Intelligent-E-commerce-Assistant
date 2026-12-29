@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480" role="img" aria-label="SwiftOne SE 5G">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3e8ff" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f3e8ff" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#18181b" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="480" fill="url(#bgGrad)"/>
+  <circle cx="300" cy="240" r="190" fill="url(#halo)"/>
+  <circle cx="515" cy="72" r="90" fill="#c084fc" opacity="0.08"/>
+  <circle cx="70" cy="400" r="110" fill="#6366f1" opacity="0.06"/>
+  <ellipse cx="300" cy="382" rx="135" ry="14" fill="#18181b" opacity="0.10"/>
+  <g filter="url(#softShadow)">
+    
+        <rect x="234" y="128" width="132" height="244" rx="26" fill="#09090b" stroke="#c084fc" stroke-width="5"/>
+        <rect x="246" y="142" width="108" height="216" rx="18" fill="url(#screenGrad)"/>
+        <rect x="278" y="150" width="44" height="10" rx="5" fill="#09090b"/>
+        <circle cx="300" cy="234" r="34" fill="#6366f1" opacity="0.35"/>
+        <circle cx="300" cy="234" r="20" fill="#ffffff" opacity="0.28"/>
+        <rect x="268" y="294" width="64" height="8" rx="4" fill="#ffffff" opacity="0.65"/>
+        <rect x="276" y="310" width="48" height="6" rx="3" fill="#ffffff" opacity="0.35"/>
+      
+  </g>
+  <rect x="28" y="28" width="118" height="30" rx="15" fill="#18181b" opacity="0.88"/>
+  <text x="87" y="48" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.06em">DEAL</text>
+  <text x="300" y="426" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6366f1" text-anchor="middle" letter-spacing="0.12em">NOVAMOBILE</text>
+  <text x="300" y="452" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#18181b" text-anchor="middle">SwiftOne SE 5G</text>
+</svg>
